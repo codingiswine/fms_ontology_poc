@@ -6,7 +6,7 @@ import os
 BASE_DIR = Path(__file__).resolve().parent
 RDF_PATH = Path(os.getenv("FMS_SPARQL_RDF", BASE_DIR / "1122.rdf"))
 g = Graph()
-g.parse(str(RDF_PATH), format=RDF_PATH.suffix.replace(".", ""))
+g.parse(str(RDF_PATH))  # 확장자로 포맷 추론 (.rdf → xml, .ttl → turtle)
 
 # 네임스페이스 정의 (앞에서 설정한 fms:)
 fms = Namespace("http://linkfms.kr/ontology/fms#")
