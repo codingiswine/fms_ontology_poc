@@ -1,6 +1,6 @@
 # Advanced Ontology – 시설물 업무일지 구조화 PoC
 
-> 📌 **인턴십 PoC 기록용 저장소입니다.** 고객사 업무일지 데이터와 RDF 파일이 포함되지 않아 그대로는 실행되지 않습니다.
+> 📌 **인턴십 PoC 기록용 저장소입니다.** 대기업 업무일지 데이터와 RDF 파일이 포함되지 않아 그대로는 실행되지 않습니다.
 
 <p align="center">
   <img src="docs/images/ontology_based_chatbot.png" alt="LINK FMS Main" width="100%">
@@ -107,7 +107,7 @@
 - 속성 (리터럴로 작업에 붙는 값)
   - `hasLocation`, `hasPlan`, `hasTime`, `hasWorkContent`, `hasName`, `hasSpecification`, `hasQuantity` 등
   - 장소·업무계획·시간은 별도 클래스가 아니라 `Work`의 속성값이다
-- Ontology는 Protégé에서 관리하며 `11final_merge.ttl`, `owl_vol1_clean.ttl` 등 파일명으로 구분한 로컬 스냅샷으로 관리됩니다. **원본 업무일지 CSV와 RDF/TTL 스냅샷은 고객사 데이터라 이 저장소에 포함하지 않았습니다** — 따라서 저장소를 클론한 것만으로는 시각화·질의 스크립트를 바로 실행할 수 없고, 동일 스키마의 CSV(필수 컬럼: `일자`, `작업자`, `작업시간`, `업무내용`, `업무계획`, `품명`, `규격`, `수량`)를 `FMS_SOURCE_CSV`로 지정해 `automatic_classification.py`부터 실행해야 합니다. 단, `automatic_classification.py`는 RDF/XML(`.rdf`)로 저장하고 `2sparql_gpt.py`·`3pyvis.py`·`4/5pyvis_search.py`는 Turtle(`format="turtle"`)로 읽으므로, 생성된 `.rdf`를 Protégé 등에서 Turtle(`.ttl`)로 변환한 뒤 경로를 지정해야 합니다 (`2sparql_gpt.py`: `FMS_RDF_PATH`, `3pyvis.py`·`4pyvis_search.py`: `FMS_VIS_RDF`, `5pyvis_search.py`: `FMS_VIS_CLEAN_RDF`). `1sparql.py`만 확장자로 포맷을 추론하므로 `.rdf`를 그대로 읽을 수 있습니다(`FMS_SPARQL_RDF`). 시각화 결과 HTML 경로는 `FMS_VIS_OUTPUT`(3), `FMS_VIS_SEARCH_OUTPUT`(4), `FMS_VIS_CLEAN_OUTPUT`(5)으로 바꿀 수 있습니다.
+- Ontology는 Protégé에서 관리하며 `11final_merge.ttl`, `owl_vol1_clean.ttl` 등 파일명으로 구분한 로컬 스냅샷으로 관리됩니다. **원본 업무일지 CSV와 RDF/TTL 스냅샷은 대기업 데이터라 이 저장소에 포함하지 않았습니다** — 따라서 저장소를 클론한 것만으로는 시각화·질의 스크립트를 바로 실행할 수 없고, 동일 스키마의 CSV(필수 컬럼: `일자`, `작업자`, `작업시간`, `업무내용`, `업무계획`, `품명`, `규격`, `수량`)를 `FMS_SOURCE_CSV`로 지정해 `automatic_classification.py`부터 실행해야 합니다. 단, `automatic_classification.py`는 RDF/XML(`.rdf`)로 저장하고 `2sparql_gpt.py`·`3pyvis.py`·`4/5pyvis_search.py`는 Turtle(`format="turtle"`)로 읽으므로, 생성된 `.rdf`를 Protégé 등에서 Turtle(`.ttl`)로 변환한 뒤 경로를 지정해야 합니다 (`2sparql_gpt.py`: `FMS_RDF_PATH`, `3pyvis.py`·`4pyvis_search.py`: `FMS_VIS_RDF`, `5pyvis_search.py`: `FMS_VIS_CLEAN_RDF`). `1sparql.py`만 확장자로 포맷을 추론하므로 `.rdf`를 그대로 읽을 수 있습니다(`FMS_SPARQL_RDF`). 시각화 결과 HTML 경로는 `FMS_VIS_OUTPUT`(3), `FMS_VIS_SEARCH_OUTPUT`(4), `FMS_VIS_CLEAN_OUTPUT`(5)으로 바꿀 수 있습니다.
 
 ---
 
